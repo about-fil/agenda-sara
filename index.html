@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda di Sara</title>
+	
+	<link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Agenda di Sara">
+    <link rel="apple-touch-icon" href="icona.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F6F4F0;
+            color: #43413E;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .zen-scroll::-webkit-scrollbar {
+            width: 2px;
+        }
+        .zen-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .zen-scroll::-webkit-scrollbar-thumb {
+            background: #E6E1DA;
+            border-radius: 4px;
+        }
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        /* DISEGNO ORIZZONTALE SAKURA BASATO SU image_668fab.png */
+        .sakura-stream {
+            position: fixed;
+            left: 0;
+            width: 100vw;
+            height: 50px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+            background-repeat: repeat-x;
+            background-size: auto 100%;
+        }
+        .sakura-top {
+            top: 105px; /* Posizionamento calcolato per stare subito sotto le scritte */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='50' viewBox='0 0 240 50'%3E%3C!-- Rametti sinuosi scuri --%3E%3Cpath d='M15,23 Q22,20 30,22' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M73,28 Q78,16 85,15' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M130,32 Q140,30 148,36' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M192,20 Q205,25 215,24' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C!-- Fiori a 5 petali rosa acceso --%3E%3Cpath d='M85,15 Q82,8 87,4 Q93,7 85,15 Z M85,15 Q92,11 96,17 Q90,21 85,15 Z M85,15 Q84,23 78,20 Q79,13 85,15 Z M85,15 Q77,16 76,10 Q82,10 85,15 Z M85,15 Q90,20 86,25 Q81,21 85,15 Z' fill='%23FF66A3'/%3E%3Ccircle cx='85' cy='15' r='1.5' fill='%23FFF0F5'/%3E%3Ccircle cx='28' cy='22' r='4' fill='%23FF66A3'/%3E%3Ccircle cx='148' cy='36' r='3.5' fill='%23FF66A3'/%3E%3Cpath d='M205,21 Q212,13 218,17 Z' fill='%23FF66A3'/%3E%3Cpath d='M48,25 Q46,21 51,20 Z' fill='%23FF66A3'/%3E%3Cpath d='M62,28 Q64,31 60,32 Z' fill='%23FF66A3'/%3E%3Cpath d='M105,22 Q102,18 107,19 Z' fill='%23FF66A3'/%3E%3Cpath d='M118,21 Q122,23 119,25 Z' fill='%23FF66A3'/%3E%3Cpath d='M172,25 Q176,21 180,26 Z' fill='%23FF66A3'/%3E%3Cpath d='M230,22 Q227,25 229,28 Z' fill='%23FF66A3'/%3E%3C/svg%3E");
+        }
+        .sakura-bottom {
+            bottom: 25px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='50' viewBox='0 0 240 50'%3E%3Cpath d='M25,25 Q35,22 42,28' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M95,20 Q100,32 108,31' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='28' r='4' fill='%23FF66A3'/%3E%3Cpath d='M108,31 Q105,24 110,20 Q116,23 108,31 Z M108,31 Q115,27 119,33 Q113,37 108,31 Z M108,31 Q107,39 101,36 Q102,29 108,31 Z' fill='%23FF66A3'/%3E%3Cpath d='M5,21 Q8,24 6,27 Z' fill='%23FF66A3'/%3E%3Cpath d='M65,18 Q62,19 64,22 Z' fill='%23FF66A3'/%3E%3Cpath d='M135,26 Q139,28 136,31 Z' fill='%23FF66A3'/%3E%3Cpath d='M160,20 Q157,16 162,17 Z' fill='%23FF66A3'/%3E%3Cpath d='M185,32 Q188,29 191,33 Z' fill='%23FF66A3'/%3E%3Cpath d='M215,24 Q220,21 218,26 Z' fill='%23FF66A3'/%3E%3C/svg%3E");
+        }
+
+        .drag-over-zone {
+            background-color: rgba(252, 239, 239, 0.4);
+            border: 1px dashed #F4D2D2;
+            border-radius: 8px;
+        }
+        .is-dragging {
+            opacity: 0.4;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 lg:p-12 flex flex-col justify-between select-none relative">
+
+    <!-- SCIE DI PETALI SAKURA ORIZZONTALI -->
+    <div class="sakura-stream sakura-top"></div>
+    <div class="sakura-stream sakura-bottom"></div>
+
+    <div class="flex flex-col flex-1 relative z-10 w-full my-2">
+        <!-- HEADER COMPLETAMENTE TRASPARENTE SENDA LINEE CHE TAGLIANO IL DISEGNO -->
+        <header class="mb-20 flex justify-between items-end pb-4 bg-transparent relative z-20">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-serif italic text-[#2D2B29] tracking-wide">Agenda di Sara</h1>
+                <p class="text-[10px] tracking-[0.25em] text-[#989289] uppercase mt-0.5">fatta da pipo ❤️</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="clearCurrentWeek()" class="bg-[#FCEFEF] hover:bg-[#F9DFDF] text-[#A37575] text-[11px] font-medium px-3 py-1.5 rounded-lg transition-colors border border-[#F4D2D2] cursor-pointer">
+                    Nuova settimana
+                </button>
+                <div class="text-right text-[11px] text-[#989289] font-light italic hidden sm:block">
+                    Salvataggio automatico attivo
+                </div>
+            </div>
+        </header>
+
+        <!-- INTERFACCIA A 6 COLONNE -->
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-y-8 gap-x-6 flex-1 items-stretch relative z-10">
+            
+            <!-- LUNEDÌ -->
+            <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="lunedì">
+                <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Lunedì</h2></div>
+                <div class="flex flex-col flex-1 space-y-4 h-full">
+                    <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-lunedì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="lunedì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'lunedì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
+                    <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-lunedì" oninput="updateGoal('lunedì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-lunedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                </div>
+            </div>
+
+            <!-- MARTEDÌ -->
+            <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="martedì">
+                <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Martedì</h2></div>
+                <div class="flex flex-col flex-1 space-y-4 h-full">
+                    <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-martedì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="martedì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'martedì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
+                    <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-martedì" oninput="updateGoal('martedì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-martedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                </div>
+            </div>
+
+            <!-- MERCOLEDÌ -->
+            <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="mercoledì">
+                <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Mercoledì</h2></div>
+                <div class="flex flex-col flex-1 space-y-4 h-full">
+                    <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-mercoledì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="mercoledì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'mercoledì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
+                    <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-mercoledì" oninput="updateGoal('mercoledì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-mercoledì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                </div>
+            </div>
+
+            <!-- GIOVEDÌ -->
+            <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="giovedì">
+                <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Giovedì</h2></div>
+                <div class="flex flex-col flex-1 space-y-4 h-full">
+                    <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-giovedì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="giovedì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'giovedì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
+                    <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-giovedì" oninput="updateGoal('giovedì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-giovedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                </div>
+            </div>
+
+            <!-- VENERDÌ -->
+            <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="venerdì">
+                <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Venerdì</h2></div>
+                <div class="flex flex-col flex-1 space-y-4 h-full">
+                    <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-venerdì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="venerdì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'venerdì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
+                    <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-venerdì" oninput="updateGoal('venerdì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-venerdì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                </div>
+            </div>
+
+            <!-- WEEKEND -->
+            <div class="flex flex-col gap-6 lg:col-span-1 md:col-span-2">
+                <!-- SABATO -->
+                <div class="flex-1 flex flex-col border-b border-[#E6E1DA]/80 pb-4" data-day="sabato">
+                    <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-0.5 mb-2"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Sabato</h2></div>
+                    <div class="flex flex-col flex-1 space-y-2 overflow-hidden">
+                        <div class="h-[55%] min-h-[110px] flex flex-col"><div id="todo-list-sabato" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="sabato"></div><div class="mt-1 pt-1 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci..." onkeydown="handleNewTaskInline(event, 'sabato')" class="w-full bg-transparent text-[11px] text-[#736E66] focus:outline-none font-light"></div></div>
+                        <div class="h-[15%] min-h-[32px] border-t border-dashed border-[#E6E1DA] pt-1"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-sabato" oninput="updateGoal('sabato', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-[11px] font-serif italic text-[#5C5750] focus:outline-none"></div>
+                        <div class="h-[30%] min-h-[70px] border-t border-[#E6E1DA]/40 pt-1 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-0.5">Spese</span><div id="expense-box-sabato" class="space-y-1 overflow-y-auto zen-scroll max-h-[60px]"></div></div>
+                    </div>
+                </div>
+                <!-- DOMENICA -->
+                <div class="flex-1 flex flex-col pt-2" data-day="domenica">
+                    <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-0.5 mb-2"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Domenica</h2></div>
+                    <div class="flex flex-col flex-1 space-y-2 overflow-hidden">
+                        <div class="h-[55%] min-h-[110px] flex flex-col"><div id="todo-list-domenica" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="domenica"></div><div class="mt-1 pt-1 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci..." onkeydown="handleNewTaskInline(event, 'domenica')" class="w-full bg-transparent text-[11px] text-[#736E66] focus:outline-none font-light"></div></div>
+                        <div class="h-[15%] min-h-[32px] border-t border-dashed border-[#E6E1DA] pt-1"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-domenica" oninput="updateGoal('domenica', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-[11px] font-serif italic text-[#5C5750] focus:outline-none"></div>
+                        <div class="h-[30%] min-h-[70px] border-t border-[#E6E1DA]/40 pt-1 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-0.5">Spese</span><div id="expense-box-domenica" class="space-y-1 overflow-y-auto zen-scroll max-h-[60px]"></div></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODALE POPUP -->
+    <div id="details-modal" class="fixed inset-0 bg-[#2D2B29]/10 backdrop-blur-[2px] z-50 transition-opacity duration-200 opacity-0 pointer-events-none flex items-center justify-center p-4">
+        <div id="modal-content" class="w-full max-w-sm bg-[#FAF8F5] border border-[#E6E1DA] rounded-xl p-6 transform scale-95 transition-transform duration-200 flex flex-col justify-between shadow-sm">
+            
+            <!-- VISTA LETTURA INFO -->
+            <div id="modal-view-mode" class="space-y-5">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#989289] font-medium" id="view-title-day">Info Impegno</span>
+                    <button onclick="closeModal()" class="text-[#989289] hover:text-[#2D2B29] text-base font-light cursor-pointer">chiudi ✕</button>
+                </div>
+                <div class="border-b border-[#E6E1DA]/60 pb-3">
+                    <span class="text-[9px] uppercase tracking-wider text-[#989289] block mb-1">Impegno</span>
+                    <h3 id="view-text" class="text-lg font-serif italic text-[#2D2B29] font-medium"></h3>
+                </div>
+                <div class="grid grid-cols-2 gap-4 border-b border-[#E6E1DA]/60 pb-3">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-wider text-[#989289] block mb-0.5">Orario</span>
+                        <p id="view-time" class="font-mono text-sm text-[#43413E]"></p>
+                    </div>
+                    <div>
+                        <span class="text-[9px] uppercase tracking-wider text-[#989289] block mb-0.5">Icona</span>
+                        <p id="view-emoji" class="text-sm"></p>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-[9px] uppercase tracking-wider text-[#989289] block mb-1">Note e Specifiche</span>
+                    <p id="view-notes" class="text-xs text-[#5C5750] bg-[#F3F0EC] p-3 rounded-lg min-h-[80px] whitespace-pre-wrap leading-relaxed italic"></p>
+                </div>
+                <div class="pt-2 flex justify-end">
+                    <button onclick="switchMode('edit')" class="bg-[#ECE7DF] hover:bg-[#E0DBD3] text-[#43413E] text-xs px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer">Modifica ✏️</button>
+                </div>
+            </div>
+
+            <!-- VISTA PANNELLO MODIFICA -->
+            <div id="modal-edit-mode" class="hidden space-y-5">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#989289] font-medium">Modifica Impegno</span>
+                    <button onclick="closeModal()" class="text-[#989289] hover:text-[#2D2B29] text-base font-light cursor-pointer">✕</button>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[9px] uppercase tracking-wider text-[#989289] block mb-1">Cosa farai</label>
+                        <input type="text" id="modal-text" class="w-full bg-transparent text-base border-b border-[#E6E1DA] focus:border-[#736E66] outline-none pb-1 font-serif italic text-[#2D2B29]">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[9px] uppercase tracking-wider text-[#989289] block mb-1">Orario</label>
+                            <input type="text" id="modal-time" placeholder="HH:MM" maxlength="5" class="w-full bg-transparent text-xs border-b border-[#E6E1DA] focus:border-[#736E66] outline-none pb-1 font-mono">
+                        </div>
+                        <div>
+                            <label class="text-[9px] uppercase tracking-wider text-[#989289] block mb-1">Icona</label>
+                            <select id="modal-emoji" class="w-full bg-transparent text-xs border-b border-[#E6E1DA] focus:border-[#736E66] outline-none pb-1 cursor-pointer">
+                                <option value="">Nessuna</option>
+                                <option value="🌿">🌿 Focus / Zen</option>
+                                <option value="☕">☕ Pausa / Caffè</option>
+                                <option value="💻">💻 Lavoro / Studio</option>
+                                <option value="🏃">🏃 Movimento</option>
+                                <option value="🎉">🎉 Evento</option>
+                                <option value="✨">✨ Priorità</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[9px] uppercase tracking-wider text-[#989289] block mb-2">Colore</label>
+                        <div class="flex gap-2.5" id="modal-colors"></div>
+                    </div>
+
+                    <div>
+                        <label class="text-[9px] uppercase tracking-wider text-[#989289] block mb-1">Note e Specifiche</label>
+                        <textarea id="modal-notes" rows="4" placeholder="Aggiungi dettagli segreti qui..." class="w-full bg-[#F3F0EC] border border-[#E6E1DA] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#736E66] resize-none leading-relaxed text-[#43413E]"></textarea>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end border-t border-[#E6E1DA]/40">
+                    <span class="text-[9px] text-[#A6A095] italic font-mono">Autosave attivo</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LOGIC ENGINE -->
+    <script>
+        const SOFT_PALETTE = [
+            { id: 'none', bg: 'bg-transparent', border: 'border-[#E6E1DA]', dot: 'bg-stone-200' },
+            { id: 'salvia', bg: 'bg-[#E7ECE9]', border: 'border-[#C6D4CC]', dot: 'bg-[#C6D4CC]' },
+            { id: 'sugar', bg: 'bg-[#E5ECF0]', border: 'border-[#C2D3DD]', dot: 'bg-[#C2D3DD]' },
+            { id: 'blush', bg: 'bg-[#F4EBEB]', border: 'border-[#E2CECE]', dot: 'bg-[#E2CECE]' },
+            { id: 'sand', bg: 'bg-[#F2EFEA]', border: 'border-[#DFD7CB]', dot: 'bg-[#DFD7CB]' }
+        ];
+
+        let state = {
+            days: {
+                lunedì: { list: [], goal: '', expenses: [{amount: '', desc: ''}] },
+                martedì: { list: [], goal: '', expenses: [{amount: '', desc: ''}] },
+                mercoledì: { list: [], goal: '', expenses: [{amount: '', desc: ''}] },
+                giovedì: { list: [], goal: '', expenses: [{amount: '', desc: ''}] },
+                venerdì: { list: [], goal: '', expenses: [{amount: '', desc: ''}] },
+                sabato: { list: [], goal: '', expenses: [{amount: '', desc: ''}] },
+                domenica: { list: [], goal: '', expenses: [{amount: '', desc: ''}] }
+            },
+            active: { day: null, id: null }
+        };
+
+        const STORAGE_KEY_REMASTERED = 'agenda_sara_v18_drag_sort';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem(STORAGE_KEY_REMASTERED);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    Object.keys(state.days).forEach(d => {
+                        if (parsed[d]) {
+                            state.days[d].list = parsed[d].list || [];
+                            state.days[d].goal = parsed[d].goal || '';
+                            state.days[d].expenses = parsed[d].expenses || [{amount: '', desc: ''}];
+                        }
+                    });
+                } catch(e) { console.error(e); }
+            }
+            sortAllDaysChronologically();
+            renderAll();
+            setupListeners();
+            setupDragAndDrop();
+        });
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY_REMASTERED, JSON.stringify(state.days));
+        }
+
+        function sortSingleDayChronologically(day) {
+            if (!state.days[day] || !state.days[day].list) return;
+            
+            state.days[day].list.sort((a, b) => {
+                if (!a.time && !b.time) return 0;
+                if (!a.time) return 1;
+                if (!b.time) return -1;
+                return a.time.localeCompare(b.time);
+            });
+        }
+
+        function sortAllDaysChronologically() {
+            Object.keys(state.days).forEach(day => {
+                sortSingleDayChronologically(day);
+            });
+        }
+
+        function renderAll() {
+            Object.keys(state.days).forEach(day => {
+                renderTodos(day);
+                renderExpenses(day);
+                const goalInput = document.getElementById(`goal-${day}`);
+                if (goalInput) goalInput.value = state.days[day].goal || '';
+            });
+        }
+
+        function renderTodos(day) {
+            const el = document.getElementById(`todo-list-${day}`);
+            if (!el) return;
+            const items = state.days[day].list || [];
+            
+            el.innerHTML = items.map(item => {
+                const c = SOFT_PALETTE.find(p => p.id === item.color) || SOFT_PALETTE[0];
+                return `
+                    <div draggable="true" 
+                         data-task-id="${item.id}"
+                         data-task-day="${day}"
+                         onclick="if(!event.target.closest('.action-btn')) handleOpenItemModal('${day}', '${item.id}', 'view')"
+                         class="todo-item group relative flex items-center justify-between p-1.5 rounded-lg cursor-grab active:cursor-grabbing transition-colors border text-xs ${c.bg} ${c.border} hover:bg-white/40">
+                        <div class="flex items-center space-x-2 truncate w-full pointer-events-none">
+                            ${item.emoji ? `<span class="flex-shrink-0 text-xs">${item.emoji}</span>` : ''}
+                            ${item.time ? `<span class="font-mono text-[9px] text-[#989289] font-medium bg-[#ECE7DF] px-1 rounded flex-shrink-0">${item.time}</span>` : ''}
+                            <span class="truncate text-[#43413E]">${item.text || '<span class="text-gray-300 italic">Vuoto</span>'}</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 flex-shrink-0 z-10">
+                            ${item.notes ? `<span class="w-1 h-1 rounded-full bg-[#989289]"></span>` : ''}
+                            <button onclick="event.stopPropagation(); handleOpenItemModal('${day}', '${item.id}', 'edit')" class="action-btn text-gray-400 hover:text-[#2D2B29] text-[10px] px-0.5 cursor-pointer">✏️</button>
+                            <button onclick="event.stopPropagation(); handleQuickDelete('${day}','${item.id}')" class="action-btn text-gray-400 hover:text-red-500 font-bold text-[10px] px-0.5 cursor-pointer">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            attachDragItemListeners();
+        }
+
+        function renderExpenses(day) {
+            const el = document.getElementById(`expense-box-${day}`);
+            if (!el) return;
+            const expenses = state.days[day].expenses || [{amount: '', desc: ''}];
+
+            el.innerHTML = expenses.map((exp, index) => `
+                <div class="flex items-center space-x-1 w-full" data-exp-idx="${index}">
+                    <div class="flex items-center text-xs w-[40%] border-b border-[#E6E1DA]/60 pb-0.5">
+                        <span class="text-[#A6A095] mr-0.5 font-light">€</span>
+                        <input type="text" value="${exp.amount}" placeholder="0.00" 
+                               oninput="handleExpenseChange('${day}', ${index}, 'amount', this)" 
+                               class="w-full bg-transparent font-mono text-[#5C5750] text-[11px] focus:outline-none">
+                    </div>
+                    <div class="w-[60%] border-b border-[#E6E1DA]/60 pb-0.5">
+                        <input type="text" value="${exp.desc}" placeholder="Oggetto..." 
+                               oninput="handleExpenseChange('${day}', ${index}, 'desc', this)" 
+                               class="w-full bg-transparent text-[11px] text-[#5C5750] focus:outline-none placeholder-[#CDC7BE] italic truncate">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleExpenseChange(day, index, field, element) {
+            if (field === 'amount') {
+                element.value = element.value.replace(/[^0-9.]/g, ''); 
+            }
+            state.days[day].expenses[index][field] = element.value;
+            saveState();
+
+            const lastIdx = state.days[day].expenses.length - 1;
+            if (index === lastIdx && element.value.trim() !== '') {
+                state.days[day].expenses.push({amount: '', desc: ''});
+                saveState();
+                
+                const box = document.getElementById(`expense-box-${day}`);
+                if (box) {
+                    const nextIdx = lastIdx + 1;
+                    const row = document.createElement('div');
+                    row.className = "flex items-center space-x-1 w-full";
+                    row.innerHTML = `
+                        <div class="flex items-center text-xs w-[40%] border-b border-[#E6E1DA]/60 pb-0.5">
+                            <span class="text-[#A6A095] mr-0.5 font-light">€</span>
+                            <input type="text" value="" placeholder="0.00" oninput="handleExpenseChange('${day}', ${nextIdx}, 'amount', this)" class="w-full bg-transparent font-mono text-[#5C5750] text-[11px] focus:outline-none">
+                        </div>
+                        <div class="w-[60%] border-b border-[#E6E1DA]/60 pb-0.5">
+                            <input type="text" value="" placeholder="Oggetto..." oninput="handleExpenseChange('${day}', ${nextIdx}, 'desc', this)" class="w-full bg-transparent text-[11px] text-[#5C5750] focus:outline-none placeholder-[#CDC7BE] italic truncate">
+                        </div>
+                    `;
+                    box.appendChild(row);
+                }
+            }
+        }
+
+        function updateGoal(day, value) {
+            state.days[day].goal = value;
+            saveState();
+        }
+
+        function handleNewTaskInline(e, day) {
+            if (e.key === 'Enter' && e.target.value.trim() !== '') {
+                state.days[day].list.push({ id: 'id_'+Date.now(), text: e.target.value.trim(), time: '', emoji: '', color: 'none', notes: '' });
+                sortSingleDayChronologically(day);
+                saveState(); 
+                renderTodos(day); 
+                e.target.value = '';
+            }
+        }
+
+        function handleQuickDelete(day, id) {
+            state.days[day].list = state.days[day].list.filter(t => t.id !== id);
+            saveState(); renderTodos(day);
+        }
+
+        function clearCurrentWeek() {
+            if (confirm("Vuoi azzerare l'intera settimana corrente?")) {
+                Object.keys(state.days).forEach(d => {
+                    state.days[d] = { list: [], goal: '', expenses: [{amount: '', desc: ''}] };
+                });
+                saveState(); renderAll();
+            }
+        }
+
+        const modalElement = document.getElementById('details-modal');
+
+        function handleOpenItemModal(day, id, openMode = 'view') {
+            const currentItem = state.days[day].list.find(t => t.id === id);
+            if (!currentItem) return;
+            state.active = { day, id };
+
+            refreshViewFields(currentItem, day);
+
+            document.getElementById('modal-text').value = currentItem.text || '';
+            document.getElementById('modal-time').value = currentItem.time || '';
+            document.getElementById('modal-emoji').value = currentItem.emoji || '';
+            document.getElementById('modal-notes').value = currentItem.notes || '';
+
+            document.getElementById('modal-colors').innerHTML = SOFT_PALETTE.map(c => {
+                const ring = currentItem.color === c.id ? 'ring-2 ring-offset-2 ring-[#989289]' : 'border border-[#E6E1DA]';
+                return `<button onclick="setTaskColorDirectly('${c.id}')" type="button" class="w-5 h-5 rounded-full ${c.dot} ${ring} focus:outline-none cursor-pointer"></button>`;
+            }).join('');
+
+            switchMode(openMode);
+            modalElement.classList.remove('pointer-events-none', 'opacity-0');
+        }
+
+        function closeModal() {
+            executeModalsDataSync();
+            modalElement.classList.add('opacity-0', 'pointer-events-none');
+            
+            if (state.active.day) {
+                sortSingleDayChronologically(state.active.day);
+                saveState();
+                renderTodos(state.active.day);
+            }
+            state.active = { day: null, id: null };
+        }
+
+        function switchMode(mode) {
+            if (mode === 'view') {
+                document.getElementById('modal-view-mode').classList.remove('hidden');
+                document.getElementById('modal-edit-mode').classList.add('hidden');
+            } else {
+                document.getElementById('modal-view-mode').classList.add('hidden');
+                document.getElementById('modal-edit-mode').classList.remove('hidden');
+            }
+        }
+
+        function setTaskColorDirectly(colorId) {
+            if (!state.active.day || !state.active.id) return;
+            const item = state.days[state.active.day].list.find(t => t.id === state.active.id);
+            if (item) {
+                item.color = colorId;
+                saveState(); renderTodos(state.active.day);
+                handleOpenItemModal(state.active.day, item.id, 'edit'); 
+            }
+        }
+
+        function processTimeValidationInline(inputEl) {
+            let clean = inputEl.value.replace(/[^0-9:]/g, ''); 
+            let parts = clean.split(':');
+            let hh = parts[0] || '';
+            let mm = parts[1] || '';
+            
+            if (hh.length > 2) {
+                mm = hh.slice(2) + mm;
+                hh = hh.slice(0, 2);
+            }
+            if (hh.length === 2 && parseInt(hh, 10) > 23) {
+                hh = '23';
+            }
+            
+            if (mm.length > 2) {
+                mm = mm.slice(0, 2);
+            }
+            if (mm.length === 2 && parseInt(mm, 10) > 59) {
+                mm = '59';
+            }
+            
+            let finalOutput = hh;
+            if (hh.length === 2) finalOutput += ':';
+            if (mm.length > 0) finalOutput += mm;
+            
+            inputEl.value = finalOutput.slice(0, 5); 
+        }
+
+        function setupListeners() {
+            const timeField = document.getElementById('modal-time');
+            
+            timeField.addEventListener('input', () => {
+                processTimeValidationInline(timeField);
+                executeModalsDataSync(); 
+            });
+
+            ['modal-text', 'modal-emoji', 'modal-notes'].forEach(id => {
+                const trigger = document.getElementById(id);
+                trigger.addEventListener('input', executeModalsDataSync);
+                trigger.addEventListener('change', executeModalsDataSync);
+            });
+        }
+
+        function executeModalsDataSync() {
+            if (!state.active.day || !state.active.id) return;
+            const targetItem = state.days[state.active.day].list.find(t => t.id === state.active.id);
+            if (targetItem) {
+                targetItem.text = document.getElementById('modal-text').value;
+                targetItem.time = document.getElementById('modal-time').value;
+                targetItem.emoji = document.getElementById('modal-emoji').value;
+                targetItem.notes = document.getElementById('modal-notes').value;
+                
+                saveState();
+                renderTodos(state.active.day);
+                refreshViewFields(targetItem, state.active.day);
+            }
+        }
+
+        function refreshViewFields(item, day) {
+            document.getElementById('view-title-day').innerText = `${day} — Dettagli`;
+            document.getElementById('view-text').innerText = item.text || 'Nessun titolo';
+            document.getElementById('view-time').innerText = item.time || '--:--';
+            document.getElementById('view-emoji').innerText = item.emoji || 'Nessuna';
+            document.getElementById('view-notes').innerText = item.notes || 'Nessun dettaglio aggiuntivo salvato.';
+        }
+
+        let draggedElementInfo = { id: null, sourceDay: null };
+
+        function attachDragItemListeners() {
+            document.querySelectorAll('.todo-item').forEach(item => {
+                item.addEventListener('dragstart', (e) => {
+                    draggedElementInfo.id = item.getAttribute('data-task-id');
+                    draggedElementInfo.sourceDay = item.getAttribute('data-task-day');
+                    item.classList.add('is-dragging');
+                    e.dataTransfer.setData('text/plain', draggedElementInfo.id);
+                });
+
+                item.addEventListener('dragend', () => {
+                    item.classList.remove('is-dragging');
+                });
+            });
+        }
+
+        function setupDragAndDrop() {
+            document.querySelectorAll('.todo-drop-zone').forEach(zone => {
+                const currentDay = zone.getAttribute('data-drop-day');
+
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault(); 
+                    zone.classList.add('drag-over-zone');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over-zone');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over-zone');
+
+                    const taskId = draggedElementInfo.id;
+                    const sourceDay = draggedElementInfo.sourceDay;
+
+                    if (!taskId || !sourceDay || sourceDay === currentDay) return;
+
+                    const taskObject = state.days[sourceDay].list.find(t => t.id === taskId);
+                    if (!taskObject) return;
+
+                    state.days[sourceDay].list = state.days[sourceDay].list.filter(t => t.id !== taskId);
+                    state.days[currentDay].list.push(taskObject);
+
+                    sortSingleDayChronologically(sourceDay);
+                    sortSingleDayChronologically(currentDay);
+
+                    saveState();
+                    
+                    renderTodos(sourceDay);
+                    renderTodos(currentDay);
+
+                    draggedElementInfo = { id: null, sourceDay: null };
+                });
+            });
+        }
+    </script>
+</body>
+</html>
