@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agenda di Sara</title>
 	
-	<link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agenda di Sara">
     <link rel="apple-touch-icon" href="icona.png">
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -78,18 +76,19 @@
 </head>
 <body class="min-h-screen p-4 md:p-8 lg:p-12 flex flex-col justify-between select-none relative">
 
-    <!-- SCIE DI PETALI SAKURA ORIZZONTALI -->
     <div class="sakura-stream sakura-top"></div>
     <div class="sakura-stream sakura-bottom"></div>
 
     <div class="flex flex-col flex-1 relative z-10 w-full my-2">
-        <!-- HEADER COMPLETAMENTE TRASPARENTE SENDA LINEE CHE TAGLIANO IL DISEGNO -->
         <header class="mb-20 flex justify-between items-end pb-4 bg-transparent relative z-20">
             <div>
                 <h1 class="text-2xl md:text-3xl font-serif italic text-[#2D2B29] tracking-wide">Agenda di Sara</h1>
                 <p class="text-[10px] tracking-[0.25em] text-[#989289] uppercase mt-0.5">fatta da pipo ❤️</p>
             </div>
             <div class="flex items-center space-x-4">
+                <div id="weekly-total-badge" class="text-[11px] font-semibold text-[#A37575] bg-[#FCEFEF] px-3 py-1.5 rounded-lg border border-[#F4D2D2] transition-all">
+                    Spesa settimanale: €0.00
+                </div>
                 <button onclick="clearCurrentWeek()" class="bg-[#FCEFEF] hover:bg-[#F9DFDF] text-[#A37575] text-[11px] font-medium px-3 py-1.5 rounded-lg transition-colors border border-[#F4D2D2] cursor-pointer">
                     Nuova settimana
                 </button>
@@ -99,77 +98,68 @@
             </div>
         </header>
 
-        <!-- INTERFACCIA A 6 COLONNE -->
         <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-y-8 gap-x-6 flex-1 items-stretch relative z-10">
             
-            <!-- LUNEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="lunedì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Lunedì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
                     <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-lunedì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="lunedì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'lunedì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
                     <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-lunedì" oninput="updateGoal('lunedì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
-                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-lunedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-lunedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div><div id="day-total-lunedì" class="text-[10px] text-[#A37575] font-bold mt-1.5">Spese totali: €0.00</div></div>
                 </div>
             </div>
 
-            <!-- MARTEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="martedì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Martedì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
                     <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-martedì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="martedì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'martedì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
                     <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-martedì" oninput="updateGoal('martedì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
-                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-martedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-martedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div><div id="day-total-martedì" class="text-[10px] text-[#A37575] font-bold mt-1.5">Spese totali: €0.00</div></div>
                 </div>
             </div>
 
-            <!-- MERCOLEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="mercoledì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Mercoledì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
                     <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-mercoledì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="mercoledì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'mercoledì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
                     <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-mercoledì" oninput="updateGoal('mercoledì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
-                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-mercoledì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-mercoledì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div><div id="day-total-mercoledì" class="text-[10px] text-[#A37575] font-bold mt-1.5">Spese totali: €0.00</div></div>
                 </div>
             </div>
 
-            <!-- GIOVEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="giovedì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Giovedì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
                     <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-giovedì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="giovedì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'giovedì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
                     <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-giovedì" oninput="updateGoal('giovedì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
-                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-giovedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-giovedì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div><div id="day-total-giovedì" class="text-[10px] text-[#A37575] font-bold mt-1.5">Spese totali: €0.00</div></div>
                 </div>
             </div>
 
-            <!-- VENERDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="venerdì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Venerdì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
                     <div class="h-[55%] flex flex-col min-h-[220px]"><div id="todo-list-venerdì" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="venerdì"></div><div class="mt-2 pt-2 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci impegno..." onkeydown="handleNewTaskInline(event, 'venerdì')" class="w-full bg-transparent text-xs text-[#736E66] focus:outline-none font-light"></div></div>
                     <div class="h-[15%] min-h-[55px] border-t border-dashed border-[#E6E1DA] pt-2"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-venerdì" oninput="updateGoal('venerdì', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-xs font-serif italic text-[#5C5750] focus:outline-none"></div>
-                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-venerdì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div></div>
+                    <div class="h-[30%] min-h-[110px] border-t border-[#E6E1DA]/40 pt-2 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-1">Spese</span><div id="expense-box-venerdì" class="space-y-1.5 overflow-y-auto zen-scroll max-h-[85px] pr-0.5"></div><div id="day-total-venerdì" class="text-[10px] text-[#A37575] font-bold mt-1.5">Spese totali: €0.00</div></div>
                 </div>
             </div>
 
-            <!-- WEEKEND -->
             <div class="flex flex-col gap-6 lg:col-span-1 md:col-span-2">
-                <!-- SABATO -->
                 <div class="flex-1 flex flex-col border-b border-[#E6E1DA]/80 pb-4" data-day="sabato">
                     <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-0.5 mb-2"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Sabato</h2></div>
                     <div class="flex flex-col flex-1 space-y-2 overflow-hidden">
                         <div class="h-[55%] min-h-[110px] flex flex-col"><div id="todo-list-sabato" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="sabato"></div><div class="mt-1 pt-1 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci..." onkeydown="handleNewTaskInline(event, 'sabato')" class="w-full bg-transparent text-[11px] text-[#736E66] focus:outline-none font-light"></div></div>
                         <div class="h-[15%] min-h-[32px] border-t border-dashed border-[#E6E1DA] pt-1"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-sabato" oninput="updateGoal('sabato', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-[11px] font-serif italic text-[#5C5750] focus:outline-none"></div>
-                        <div class="h-[30%] min-h-[70px] border-t border-[#E6E1DA]/40 pt-1 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-0.5">Spese</span><div id="expense-box-sabato" class="space-y-1 overflow-y-auto zen-scroll max-h-[60px]"></div></div>
+                        <div class="h-[30%] min-h-[70px] border-t border-[#E6E1DA]/40 pt-1 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-0.5">Spese</span><div id="expense-box-sabato" class="space-y-1 overflow-y-auto zen-scroll max-h-[60px]"></div><div id="day-total-sabato" class="text-[10px] text-[#A37575] font-bold mt-1">Spese: €0.00</div></div>
                     </div>
                 </div>
-                <!-- DOMENICA -->
                 <div class="flex-1 flex flex-col pt-2" data-day="domenica">
                     <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-0.5 mb-2"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Domenica</h2></div>
                     <div class="flex flex-col flex-1 space-y-2 overflow-hidden">
                         <div class="h-[55%] min-h-[110px] flex flex-col"><div id="todo-list-domenica" class="todo-drop-zone flex-1 overflow-y-auto zen-scroll space-y-1 pr-1" data-drop-day="domenica"></div><div class="mt-1 pt-1 border-t border-[#E6E1DA]/40"><input type="text" placeholder="+ Inserisci..." onkeydown="handleNewTaskInline(event, 'domenica')" class="w-full bg-transparent text-[11px] text-[#736E66] focus:outline-none font-light"></div></div>
                         <div class="h-[15%] min-h-[32px] border-t border-dashed border-[#E6E1DA] pt-1"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block">Daily Goal</span><input type="text" id="goal-domenica" oninput="updateGoal('domenica', this.value)" placeholder="Il focus..." class="w-full bg-transparent text-[11px] font-serif italic text-[#5C5750] focus:outline-none"></div>
-                        <div class="h-[30%] min-h-[70px] border-t border-[#E6E1DA]/40 pt-1 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-0.5">Spese</span><div id="expense-box-domenica" class="space-y-1 overflow-y-auto zen-scroll max-h-[60px]"></div></div>
+                        <div class="h-[30%] min-h-[70px] border-t border-[#E6E1DA]/40 pt-1 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-0.5">Spese</span><div id="expense-box-domenica" class="space-y-1 overflow-y-auto zen-scroll max-h-[60px]"></div><div id="day-total-domenica" class="text-[10px] text-[#A37575] font-bold mt-1">Spese: €0.00</div></div>
                     </div>
                 </div>
             </div>
@@ -177,11 +167,9 @@
         </main>
     </div>
 
-    <!-- MODALE POPUP -->
     <div id="details-modal" class="fixed inset-0 bg-[#2D2B29]/10 backdrop-blur-[2px] z-50 transition-opacity duration-200 opacity-0 pointer-events-none flex items-center justify-center p-4">
         <div id="modal-content" class="w-full max-w-sm bg-[#FAF8F5] border border-[#E6E1DA] rounded-xl p-6 transform scale-95 transition-transform duration-200 flex flex-col justify-between shadow-sm">
             
-            <!-- VISTA LETTURA INFO -->
             <div id="modal-view-mode" class="space-y-5">
                 <div class="flex justify-between items-center mb-4">
                     <span class="text-[10px] uppercase tracking-[0.2em] text-[#989289] font-medium" id="view-title-day">Info Impegno</span>
@@ -205,12 +193,14 @@
                     <span class="text-[9px] uppercase tracking-wider text-[#989289] block mb-1">Note e Specifiche</span>
                     <p id="view-notes" class="text-xs text-[#5C5750] bg-[#F3F0EC] p-3 rounded-lg min-h-[80px] whitespace-pre-wrap leading-relaxed italic"></p>
                 </div>
-                <div class="pt-2 flex justify-end">
+                <div class="pt-2 flex justify-between items-center">
+                    <button onclick="exportToAppleCalendar()" class="bg-[#E7ECE9] hover:bg-[#D9E2DC] text-[#3B4E43] text-xs px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer">
+                        Aggiungi a Calendario 📅
+                    </button>
                     <button onclick="switchMode('edit')" class="bg-[#ECE7DF] hover:bg-[#E0DBD3] text-[#43413E] text-xs px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer">Modifica ✏️</button>
                 </div>
             </div>
 
-            <!-- VISTA PANNELLO MODIFICA -->
             <div id="modal-edit-mode" class="hidden space-y-5">
                 <div class="flex justify-between items-center mb-6">
                     <span class="text-[10px] uppercase tracking-[0.2em] text-[#989289] font-medium">Modifica Impegno</span>
@@ -261,7 +251,6 @@
         </div>
     </div>
 
-    <!-- LOGIC ENGINE -->
     <script>
         const SOFT_PALETTE = [
             { id: 'none', bg: 'bg-transparent', border: 'border-[#E6E1DA]', dot: 'bg-stone-200' },
@@ -308,6 +297,7 @@
 
         function saveState() {
             localStorage.setItem(STORAGE_KEY_REMASTERED, JSON.stringify(state.days));
+            updateExpenseCalculations();
         }
 
         function sortSingleDayChronologically(day) {
@@ -327,6 +317,35 @@
             });
         }
 
+        function updateExpenseCalculations() {
+            let totalWeekly = 0;
+            Object.keys(state.days).forEach(day => {
+                let daySum = 0;
+                const expenses = state.days[day].expenses || [];
+                expenses.forEach(exp => {
+                    const amt = parseFloat(exp.amount);
+                    if (!isNaN(amt)) {
+                        daySum += amt;
+                    }
+                });
+                
+                // Aggiorna la scritta del giorno singolo
+                const totalDayEl = document.getElementById(`day-total-${day}`);
+                if (totalDayEl) {
+                    totalDayEl.innerText = day === 'sabato' || day === 'domenica' 
+                        ? `Spese: €${daySum.toFixed(2)}` 
+                        : `Spese totali: €${daySum.toFixed(2)}`;
+                }
+                totalWeekly += daySum;
+            });
+
+            // Aggiorna il badge della spesa settimanale
+            const totalWeeklyEl = document.getElementById('weekly-total-badge');
+            if (totalWeeklyEl) {
+                totalWeeklyEl.innerText = `Spesa settimanale: €${totalWeekly.toFixed(2)}`;
+            }
+        }
+
         function renderAll() {
             Object.keys(state.days).forEach(day => {
                 renderTodos(day);
@@ -334,6 +353,7 @@
                 const goalInput = document.getElementById(`goal-${day}`);
                 if (goalInput) goalInput.value = state.days[day].goal || '';
             });
+            updateExpenseCalculations();
         }
 
         function renderTodos(day) {
@@ -567,6 +587,61 @@
             document.getElementById('view-time').innerText = item.time || '--:--';
             document.getElementById('view-emoji').innerText = item.emoji || 'Nessuna';
             document.getElementById('view-notes').innerText = item.notes || 'Nessun dettaglio aggiuntivo salvato.';
+        }
+
+        function exportToAppleCalendar() {
+            if (!state.active.day || !state.active.id) return;
+            const item = state.days[state.active.day].list.find(t => t.id === state.active.id);
+            if (!item) return;
+
+            // Pulizia del testo e delle note per evitare errori nel file .ics
+            const cleanSummary = (item.emoji ? item.emoji + ' ' : '') + item.text.replace(/[,;]/g, '\\$&');
+            const cleanNotes = (item.notes || 'Assegnato a ' + state.active.day).replace(/[\r\n]/g, '\\n').replace(/[,;]/g, '\\$&');
+            
+            // Generazione del timestamp corrente per la data dell'evento
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const dayStr = String(today.getDate()).padStart(2, '0');
+            const dateStub = `${year}${month}${dayStr}`;
+
+            let startTime = "090000";
+            let endTime = "100000";
+
+            if (item.time && item.time.includes(':')) {
+                const parts = item.time.split(':');
+                startTime = parts[0].padStart(2, '0') + parts[1].padStart(2, '0') + "00";
+                // L'evento dura un'ora di default nel calendario di sistema
+                let endHour = parseInt(parts[0], 10) + 1;
+                if (endHour > 23) endHour = 23;
+                endTime = String(endHour).padStart(2, '0') + parts[1].padStart(2, '0') + "00";
+            }
+
+            // Composizione tracciato standard iCalendar (.ics) supportato da Apple
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Pipo//Agenda di Sara//IT',
+                'CALSCALE:GREGORIAN',
+                'BEGIN:VEVENT',
+                `DTSTAMP:${dateStub}T000000Z`,
+                `DTSTART:${dateStub}T${startTime}`,
+                `DTEND:${dateStub}T${endTime}`,
+                `SUMMARY:${cleanSummary}`,
+                `DESCRIPTION:${cleanNotes}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            // Download istantaneo del file su ambiente mobile Safari
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `${item.text.toLowerCase().replace(/\s+/g, '_')}.ics`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
         let draggedElementInfo = { id: null, sourceDay: null };
