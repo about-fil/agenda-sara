@@ -10,9 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agenda di Sara">
     <link rel="apple-touch-icon" href="icona.png">
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -44,9 +42,9 @@
             appearance: none;
         }
         
-        /* DISEGNO ORIZZONTALE SAKURA BASATO SU image_668fab.png */
+        /* DISEGNO ORIZZONTALE SAKURA MODIFICATO CON POSITION ABSOLUTE */
         .sakura-stream {
-            position: fixed;
+            position: absolute; /* Modificato da fixed ad absolute per non farli muovere al caricamento dello scroll */
             left: 0;
             width: 100vw;
             height: 50px;
@@ -61,7 +59,7 @@
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='50' viewBox='0 0 240 50'%3E%3C!-- Rametti sinuosi scuri --%3E%3Cpath d='M15,23 Q22,20 30,22' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M73,28 Q78,16 85,15' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M130,32 Q140,30 148,36' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M192,20 Q205,25 215,24' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C!-- Fiori a 5 petali rosa acceso --%3E%3Cpath d='M85,15 Q82,8 87,4 Q93,7 85,15 Z M85,15 Q92,11 96,17 Q90,21 85,15 Z M85,15 Q84,23 78,20 Q79,13 85,15 Z M85,15 Q77,16 76,10 Q82,10 85,15 Z M85,15 Q90,20 86,25 Q81,21 85,15 Z' fill='%23FF66A3'/%3E%3Ccircle cx='85' cy='15' r='1.5' fill='%23FFF0F5'/%3E%3Ccircle cx='28' cy='22' r='4' fill='%23FF66A3'/%3E%3Ccircle cx='148' cy='36' r='3.5' fill='%23FF66A3'/%3E%3Cpath d='M205,21 Q212,13 218,17 Z' fill='%23FF66A3'/%3E%3Cpath d='M48,25 Q46,21 51,20 Z' fill='%23FF66A3'/%3E%3Cpath d='M62,28 Q64,31 60,32 Z' fill='%23FF66A3'/%3E%3Cpath d='M105,22 Q102,18 107,19 Z' fill='%23FF66A3'/%3E%3Cpath d='M118,21 Q122,23 119,25 Z' fill='%23FF66A3'/%3E%3Cpath d='M172,25 Q176,21 180,26 Z' fill='%23FF66A3'/%3E%3Cpath d='M230,22 Q227,25 229,28 Z' fill='%23FF66A3'/%3E%3C/svg%3E");
         }
         .sakura-bottom {
-            bottom: 25px;
+            bottom: 5px; /* Alzato leggermente per essere coordinato al margine della pagina assoluta */
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='50' viewBox='0 0 240 50'%3E%3Cpath d='M25,25 Q35,22 42,28' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M95,20 Q100,32 108,31' stroke='%233D2D26' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='28' r='4' fill='%23FF66A3'/%3E%3Cpath d='M108,31 Q105,24 110,20 Q116,23 108,31 Z M108,31 Q115,27 119,33 Q113,37 108,31 Z M108,31 Q107,39 101,36 Q102,29 108,31 Z' fill='%23FF66A3'/%3E%3Cpath d='M5,21 Q8,24 6,27 Z' fill='%23FF66A3'/%3E%3Cpath d='M65,18 Q62,19 64,22 Z' fill='%23FF66A3'/%3E%3Cpath d='M135,26 Q139,28 136,31 Z' fill='%23FF66A3'/%3E%3Cpath d='M160,20 Q157,16 162,17 Z' fill='%23FF66A3'/%3E%3Cpath d='M185,32 Q188,29 191,33 Z' fill='%23FF66A3'/%3E%3Cpath d='M215,24 Q220,21 218,26 Z' fill='%23FF66A3'/%3E%3C/svg%3E");
         }
 
@@ -78,19 +76,16 @@
 </head>
 <body class="min-h-screen p-4 md:p-8 lg:p-12 flex flex-col justify-between select-none relative">
 
-    <!-- SCIE DI PETALI SAKURA ORIZZONTALI -->
     <div class="sakura-stream sakura-top"></div>
     <div class="sakura-stream sakura-bottom"></div>
 
     <div class="flex flex-col flex-1 relative z-10 w-full my-2">
-        <!-- HEADER COMPLETAMENTE TRASPARENTE -->
         <header class="mb-20 flex justify-between items-end pb-4 bg-transparent relative z-20">
             <div>
                 <h1 class="text-2xl md:text-3xl font-serif italic text-[#2D2B29] tracking-wide">Agenda di Sara</h1>
                 <p class="text-[10px] tracking-[0.25em] text-[#989289] uppercase mt-0.5">fatta da pipo ❤️</p>
             </div>
             <div class="flex items-center space-x-4">
-                <!-- Spesa Settimanale -->
                 <div id="weekly-total-badge" class="text-[11px] font-semibold text-[#A37575] bg-[#FCEFEF] px-3 py-1.5 rounded-lg border border-[#F4D2D2] transition-all">
                     Spesa settimanale: €0.00
                 </div>
@@ -103,10 +98,8 @@
             </div>
         </header>
 
-        <!-- INTERFACCIA A 6 COLONNE -->
         <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-y-8 gap-x-6 flex-1 items-stretch relative z-10">
             
-            <!-- LUNEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="lunedì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Lunedì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
@@ -116,7 +109,6 @@
                 </div>
             </div>
 
-            <!-- MARTEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="martedì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Martedì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
@@ -126,7 +118,6 @@
                 </div>
             </div>
 
-            <!-- MERCOLEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="mercoledì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Mercoledì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
@@ -136,7 +127,6 @@
                 </div>
             </div>
 
-            <!-- GIOVEDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="giovedì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Giovedì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
@@ -146,7 +136,6 @@
                 </div>
             </div>
 
-            <!-- VENERDÌ -->
             <div class="flex flex-col border-r border-[#E6E1DA]/60 pr-2 last:border-none" data-day="venerdì">
                 <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-1 mb-4"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Venerdì</h2></div>
                 <div class="flex flex-col flex-1 space-y-4 h-full">
@@ -156,9 +145,7 @@
                 </div>
             </div>
 
-            <!-- WEEKEND -->
             <div class="flex flex-col gap-6 lg:col-span-1 md:col-span-2">
-                <!-- SABATO -->
                 <div class="flex-1 flex flex-col border-b border-[#E6E1DA]/80 pb-4" data-day="sabato">
                     <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-0.5 mb-2"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Sabato</h2></div>
                     <div class="flex flex-col flex-1 space-y-2 overflow-hidden">
@@ -167,7 +154,6 @@
                         <div class="h-[30%] min-h-[70px] border-t border-[#E6E1DA]/40 pt-1 flex flex-col justify-start"><span class="text-[9px] uppercase tracking-wider text-[#989289] font-medium block mb-0.5">Spese</span><div id="expense-box-sabato" class="space-y-1 overflow-y-auto zen-scroll max-h-[60px]"></div><div id="day-total-sabato" class="text-[10px] text-[#A37575] font-bold mt-1">Spese: €0.00</div></div>
                     </div>
                 </div>
-                <!-- DOMENICA -->
                 <div class="flex-1 flex flex-col pt-2" data-day="domenica">
                     <div class="bg-[#FCEFEF] border border-[#F4D2D2] rounded-lg px-2.5 py-0.5 mb-2"><h2 class="text-xs tracking-wider uppercase text-[#A37575] font-semibold font-serif italic">Domenica</h2></div>
                     <div class="flex flex-col flex-1 space-y-2 overflow-hidden">
@@ -181,11 +167,9 @@
         </main>
     </div>
 
-    <!-- MODALE POPUP -->
     <div id="details-modal" class="fixed inset-0 bg-[#2D2B29]/10 backdrop-blur-[2px] z-50 transition-opacity duration-200 opacity-0 pointer-events-none flex items-center justify-center p-4">
         <div id="modal-content" class="w-full max-w-sm bg-[#FAF8F5] border border-[#E6E1DA] rounded-xl p-6 transform scale-95 transition-transform duration-200 flex flex-col justify-between shadow-sm">
             
-            <!-- VISTA LETTURA INFO -->
             <div id="modal-view-mode" class="space-y-5">
                 <div class="flex justify-between items-center mb-4">
                     <span class="text-[10px] uppercase tracking-[0.2em] text-[#989289] font-medium" id="view-title-day">Info Impegno</span>
@@ -210,7 +194,6 @@
                     <p id="view-notes" class="text-xs text-[#5C5750] bg-[#F3F0EC] p-3 rounded-lg min-h-[80px] whitespace-pre-wrap leading-relaxed italic"></p>
                 </div>
                 <div class="pt-2 flex justify-between items-center">
-                    <!-- Bottone per Esportare su Apple Calendar -->
                     <button onclick="exportToAppleCalendar()" class="bg-[#E7ECE9] hover:bg-[#D9E2DC] text-[#3B4E43] text-xs px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer">
                         Aggiungi a Calendario 📅
                     </button>
@@ -218,7 +201,6 @@
                 </div>
             </div>
 
-            <!-- VISTA PANNELLO MODIFICA -->
             <div id="modal-edit-mode" class="hidden space-y-5">
                 <div class="flex justify-between items-center mb-6">
                     <span class="text-[10px] uppercase tracking-[0.2em] text-[#989289] font-medium">Modifica Impegno</span>
@@ -269,7 +251,6 @@
         </div>
     </div>
 
-    <!-- LOGIC ENGINE -->
     <script>
         const SOFT_PALETTE = [
             { id: 'none', bg: 'bg-transparent', border: 'border-[#E6E1DA]', dot: 'bg-stone-200' },
@@ -614,18 +595,13 @@
             const cleanSummary = (item.emoji ? item.emoji + ' ' : '') + item.text.replace(/[,;]/g, '\\$&');
             const cleanNotes = (item.notes || 'Assegnato a ' + state.active.day).replace(/[\r\n]/g, '\\n').replace(/[,;]/g, '\\$&');
             
-            // --- CALCOLO DELLA DATA ESATTA IN BASE AL GIORNO DELLA SETTIMANA ---
             const dayMap = { 'domenica': 0, 'lunedì': 1, 'martedì': 2, 'mercoledì': 3, 'giovedì': 4, 'venerdì': 5, 'sabato': 6 };
             const targetDayNum = dayMap[state.active.day.toLowerCase()];
             
             const targetDate = new Date();
-            const currentDayNum = targetDate.getDay(); // Giorno attuale (0-6)
+            const currentDayNum = targetDate.getDay();
             
-            // Calcola quanti giorni mancano o sono passati rispetto a oggi per arrivare al giorno desiderato
             let dayDiff = targetDayNum - currentDayNum;
-            
-            // Se l'impegno è di un giorno già passato in questa settimana, lo sposta alla settimana prossima
-            // in modo da puntare sempre al giorno futuro più vicino.
             if (dayDiff < 0) {
                 dayDiff += 7;
             }
@@ -648,17 +624,24 @@
                 endTime = String(endHour).padStart(2, '0') + parts[1].padStart(2, '0') + "00";
             }
 
+            const uniqueID = 'uid_' + Date.now() + '_' + Math.floor(Math.random() * 10000) + '@sara.agenda';
+            const currentTimestamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
             const icsContent = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
                 'PRODID:-//Pipo//Agenda di Sara//IT',
                 'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
                 'BEGIN:VEVENT',
-                `DTSTAMP:${dateStub}T000000Z`,
-                `DTSTART:${dateStub}T${startTime}`,
-                `DTEND:${dateStub}T${endTime}`,
+                `UID:${uniqueID}`,
+                `DTSTAMP:${currentTimestamp}`,
+                `DTSTART;TZID=Europe/Rome:${dateStub}T${startTime}`,
+                `DTEND;TZID=Europe/Rome:${dateStub}T${endTime}`,
                 `SUMMARY:${cleanSummary}`,
                 `DESCRIPTION:${cleanNotes}`,
+                'STATUS:CONFIRMED',
+                'SEQUENCE:0',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\r\n');
